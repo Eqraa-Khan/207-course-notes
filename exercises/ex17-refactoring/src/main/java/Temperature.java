@@ -8,8 +8,8 @@
  * {@link #fromCelsius(double)} and {@link #fromFahrenheit(double)}. Edit only
  * this file.
  *
- * (Once the factories exist, a common next step is to make the constructor
- * {@code private} so callers must go through them — try it and re-run the tests.)
+ * (The constructor is now {@code private} so callers must go through the
+ * factories.)
  *
  * Relevant reading: 13.8. Replace Constructor with Factory Method.
  */
@@ -22,7 +22,7 @@ public class Temperature {
    *
    * @param celsius the temperature in degrees Celsius
    */
-  public Temperature(double celsius) {
+  private Temperature(double celsius) {
     this.celsius = celsius;
   }
 
@@ -51,8 +51,7 @@ public class Temperature {
    * @return a Temperature representing that value
    */
   public static Temperature fromCelsius(double celsius) {
-    // TODO: return a Temperature for this Celsius value.
-    return null;
+    return new Temperature(celsius);
   }
 
   /**
@@ -63,8 +62,6 @@ public class Temperature {
    * @return a Temperature representing that value
    */
   public static Temperature fromFahrenheit(double fahrenheit) {
-    // TODO: convert Fahrenheit to Celsius, (fahrenheit - 32) * 5 / 9, and return
-    //       a Temperature for it.
-    return null;
+    return new Temperature((fahrenheit - 32) * 5 / 9);
   }
 }
